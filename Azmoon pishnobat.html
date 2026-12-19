@@ -1,0 +1,939 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آزمون ریاضی پایه نهم — ۴۰ سوالی</title>
+<style>
+  body{font-family:Tahoma,"Segoe UI",sans-serif;background:linear-gradient(135deg,#e8f0fe 0%,#f2f6fb 100%);margin:0;color:#111;line-height:1.9;min-height:100vh}
+  .wrap{max-width:980px;margin:18px auto;background:#fff;padding:24px;border-radius:18px;box-shadow:0 10px 40px rgba(43,108,176,.15)}
+  .header{text-align:center;border-bottom:3px solid #2b6cb0;padding-bottom:14px;margin-bottom:18px}
+  .header h1{margin:4px 0;font-size:21px;color:#1a365d}
+  .header h2{margin:4px 0;font-size:17px;color:#2b6cb0}
+  .header p{margin:3px 0;font-size:14px;color:#2d3748}
+  .math{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Cambria Math",Tahoma,serif;font-size:1.05em}
+  .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 4px;direction:ltr}
+  .frac .num{border-bottom:1.5px solid #111;padding:0 4px 1px}
+  .frac .den{padding:1px 4px 0}
+  u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+  .fig{margin:10px 0;text-align:center}
+  .fig svg{max-width:100%;height:auto;background:#fff;border:1px solid #dbeafe;border-radius:10px}
+  .field{display:flex;gap:10px;align-items:center;margin:12px 0}
+  .field label{min-width:150px;font-weight:bold;color:#2d3748}
+  .field input{flex:1;padding:11px;border:2px solid #cbd5e0;border-radius:10px;font-family:inherit;font-size:15px;transition:border-color .2s}
+  .field input:focus{outline:none;border-color:#2b6cb0;box-shadow:0 0 0 3px rgba(43,108,176,.1)}
+  button{background:linear-gradient(135deg,#2b6cb0,#1a4e8a);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-family:inherit;font-size:15px;cursor:pointer;margin-top:10px;transition:all .2s;box-shadow:0 3px 10px rgba(43,108,176,.3);font-weight:bold}
+  button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 15px rgba(43,108,176,.4)}
+  button:disabled{background:#a0aec0;cursor:not-allowed;box-shadow:none;transform:none}
+  button.secondary{background:#e2e8f0;color:#2d3748;box-shadow:none}
+  button.secondary:hover{background:#cbd5e0}
+  button.success{background:linear-gradient(135deg,#38a169,#2f855a)}
+  .option{display:flex;align-items:center;border:2px solid #cbd5e0;border-radius:12px;padding:12px 14px;margin:10px 0;cursor:pointer;background:#fafcff;transition:all .15s}
+  .option:hover{background:#eef5ff;border-color:#2b6cb0}
+  .option input{margin-left:10px;transform:scale(1.2);cursor:pointer}
+  .option.selected{background:#e6f0ff;border-color:#2b6cb0}
+  .hidden{display:none!important}
+  .note{font-size:13px;color:#4a5568;background:#f7fafc;padding:10px;border-radius:8px;border-right:3px solid #2b6cb0}
+  .qbox{background:linear-gradient(135deg,#f8fbff,#edf4ff);border:2px solid #dbeafe;border-radius:14px;padding:18px;margin:12px 0}
+  .qno{font-weight:bold;color:#2b6cb0;font-size:14px;margin-bottom:6px}
+  .chapter{display:inline-block;font-size:12px;color:#2b6cb0;font-weight:bold;background:#e6f0ff;padding:3px 10px;border-radius:20px;margin-bottom:8px}
+  .progress-bar{height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin:8px 0}
+  .progress-fill{height:100%;background:linear-gradient(90deg,#2b6cb0,#4299e1);transition:width .3s}
+  .timer{display:inline-block;background:#1a365d;color:#fff;padding:6px 14px;border-radius:20px;font-weight:bold;font-size:15px;margin-bottom:8px}
+  .timer.warn{background:#b91c1c}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px;border-radius:10px;overflow:hidden}
+  th,td{border:1px solid #cbd5e0;padding:7px 6px;text-align:center}
+  th{background:#edf2f7;font-weight:bold}
+  tr:nth-child(even){background:#f9fbfd}
+  .ok{color:#1a7f37;font-weight:bold}
+  .bad{color:#b91c1c;font-weight:bold}
+  .score{font-size:28px;font-weight:bold;text-align:center;color:#1a7f37;margin:16px 0;padding:14px;background:#f0fff4;border-radius:12px;border:2px solid #9ae6b4}
+  .score.low{color:#b91c1c;background:#fff5f5;border-color:#feb2b2}
+  .download-box{text-align:center;margin-top:20px;padding:16px;background:#f7fafc;border-radius:12px}
+  @media(max-width:600px){.field{flex-direction:column;align-items:stretch}.field label{min-width:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <p>اداره آموزش و پرورش شهرستان کارون</p>
+    <h1>دبیرستان شهید محمود آلبوشوکه</h1>
+    <p>دبیر: الهام فیضی</p>
+    <h2>آزمون ریاضی پایه نهم</h2>
+    <p class="note" style="display:inline-block;margin-top:6px">۴۰ سوال چهارگزینه‌ای — هر سوال ۱ نمره — زمان آزمون ۴۰ دقیقه</p>
+  </div>
+
+  <section id="start">
+    <h3>اطلاعات دانش‌آموز</h3>
+    <div class="field"><label>نام و نام خانوادگی</label><input id="name" placeholder="مثلاً زهرا محمدی"></div>
+    <div class="field"><label>نام پدر</label><input id="father" placeholder="مثلاً علی"></div>
+    <div class="field"><label>کلاس</label><input id="cls" placeholder="مثلاً نهم ۱"></div>
+    <p class="note">توجه: هر دانش‌آموز فقط یک بار می‌تواند در آزمون شرکت کند. پس از شروع، امکان بازگشت به سوال قبلی وجود ندارد. در پایان زمان، آزمون به‌طور خودکار ثبت می‌شود.</p>
+    <button id="startBtn">شروع آزمون</button>
+  </section>
+
+  <section id="resume" class="hidden">
+    <h3>ادامه آزمون</h3>
+    <p>آزمون دانش‌آموز <b id="resumeName"></b> ناتمام مانده است. می‌توانید از همان سوال ادامه دهید.</p>
+    <button id="resumeBtn">ادامه آزمون</button>
+    <button id="resetBtn" class="secondary">شروع دوباره (پاک کردن داده)</button>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="timer" id="timer">۴۰:۰۰</div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="qno" id="progress"></div>
+    <div class="qbox">
+      <div class="chapter" id="chapter"></div>
+      <div id="qNo"></div>
+      <div id="qText" style="font-weight:bold;margin:10px 0;font-size:16px"></div>
+      <div id="qFig" class="fig"></div>
+      <div id="options"></div>
+    </div>
+    <button id="nextBtn">ثبت پاسخ و سوال بعدی</button>
+  </section>
+
+  <section id="result" class="hidden">
+    <h3 style="text-align:center">نتیجه آزمون</h3>
+    <div id="resultInfo" style="text-align:center"></div>
+    <div class="score" id="score"></div>
+    <table>
+      <thead>
+        <tr><th>سوال</th><th>فصل</th><th>وضعیت</th><th>پاسخ دانش‌آموز</th><th>پاسخ صحیح</th></tr>
+      </thead>
+      <tbody id="detail"></tbody>
+    </table>
+    <div class="download-box">
+      <button id="downloadBtn" class="success">ذخیره فایل نتیجه</button>
+      <p class="note" style="margin-top:10px">برای ذخیره فایل، یکی از روش‌های پیشنهادی در پنجره بعدی را انتخاب کنید.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  const questions = [
+    // ===== فصل ۱ =====
+    { ch: 'فصل ۱ — مجموعه‌ها',
+      q: 'کدام یک از عبارت‌های زیر یک مجموعه را مشخص <u>نمی‌کند</u>؟',
+      opts: ['عددهای طبیعی یک‌رقمی', 'چهار شاعر ایرانی', 'عددهای اول کمتر از ۱۲', 'عددهای صحیح بین <span class="math">−۲</span> و <span class="math">۳</span>'],
+      ans: 1 },
+    { ch: 'فصل ۱ — مجموعه‌ها',
+      q: 'مجموعه <span class="math">{۲، ۵، ۲، ۷، ۵}</span> برابر کدام مجموعه است؟',
+      opts: ['<span class="math">{۲، ۵، ۷}</span>', '<span class="math">{۲، ۵، ۲، ۷}</span>', '<span class="math">{۵، ۷}</span>', '<span class="math">{۲، ۵، ۷، ۵}</span>'],
+      ans: 0 },
+    { ch: 'فصل ۱ — مجموعه‌ها',
+      q: 'اگر <span class="math">A={۳، ۶، ۹، ۱۲}</span> باشد، کدام عبارت <b>نادرست</b> است؟',
+      opts: ['<span class="math">۶∈A</span>', '<span class="math">۹∈A</span>', '<span class="math">۵∈A</span>', '<span class="math">۱۲∈A</span>'],
+      ans: 2 },
+    { ch: 'فصل ۱ — مجموعه‌ها',
+      q: 'کدام یک از مجموعه‌های زیر <b>تهی</b> است؟',
+      opts: ['عددهای اول زوج', 'عددهای طبیعی بین ۴ و ۵', 'عددهای صحیح بین <span class="math">−۲</span> و <span class="math">۲</span>', 'عددهای اول کمتر از ۷'],
+      ans: 1 },
+    { ch: 'فصل ۱ — مجموعه‌ها',
+      q: 'مجموعه <span class="math">{x∈N | 2≤x≤5}</span> برابر کدام است؟',
+      opts: ['<span class="math">{۱،۲،۳،۴}</span>', '<span class="math">{۲،۳،۴،۵}</span>', '<span class="math">{۲،۳،۴}</span>', '<span class="math">{۳،۴،۵،۶}</span>'],
+      ans: 1 },
+    { ch: 'فصل ۱ — مجموعه‌ها',
+      q: 'اگر <span class="math">A={۱،۲،۳،۴}</span> باشد، کدام مجموعه زیرمجموعه A <u>نیست</u>؟',
+      opts: ['<span class="math">{۱،۳}</span>', '<span class="math">{۲،۴}</span>', '<span class="math">{۰،۱}</span>', '<span class="math">{۱،۲،۳،۴}</span>'],
+      ans: 2 },
+    { ch: 'فصل ۱ — مجموعه‌ها',
+      q: 'اگر <span class="math">A={a,b,c,d}</span> باشد، تعداد زیرمجموعه‌های A چند است؟',
+      opts: ['۸', '۱۲', '۱۶', '۲۰'],
+      ans: 2 },
+    { ch: 'فصل ۱ — مجموعه‌ها',
+      q: 'نمایش سازنده مجموعه عددهای طبیعی فرد کدام است؟',
+      opts: ['<span class="math">{2k−1 | k∈N}</span>', '<span class="math">{2k | k∈N}</span>', '<span class="math">{k−1 | k∈N}</span>', '<span class="math">{3k | k∈N}</span>'],
+      ans: 0 },
+    { ch: 'فصل ۱ — مجموعه‌ها',
+      q: 'کدام رابطه درست است؟',
+      opts: ['<span class="math">N⊆W⊆Z</span>', '<span class="math">Z⊆W⊆N</span>', '<span class="math">W⊆N⊆Z</span>', '<span class="math">N⊆Z⊆W</span>'],
+      ans: 0 },
+    { ch: 'فصل ۱ — مجموعه‌ها',
+      q: 'مجموعه <span class="math">A={x∈Z | −3≤x&lt;2}</span> چند عضو دارد؟',
+      opts: ['۴', '۵', '۶', '۷'],
+      ans: 1 },
+    { ch: 'فصل ۱ — مجموعه‌ها',
+      q: 'اگر <span class="math">A={۱،۲،۳،۴}</span> و <span class="math">B={۳،۴،۵}</span> باشد، اعضای مشترک دو مجموعه کدامند؟',
+      opts: ['<span class="math">{۱،۲}</span>', '<span class="math">{۳،۴}</span>', '<span class="math">{۵}</span>', '<span class="math">{۱،۲،۳،۴،۵}</span>'],
+      ans: 1 },
+    { ch: 'فصل ۱ — مجموعه‌ها',
+      q: 'مجموعه <span class="math">{∅،۰}</span> چند عضو دارد؟',
+      opts: ['۰', '۱', '۲', '۳'],
+      ans: 2 },
+
+    // ===== فصل ۲ =====
+    { ch: 'فصل ۲ — عددهای حقیقی',
+      q: 'کدام یک از اعداد زیر <b>گویا</b> است؟',
+      opts: ['<span class="math">√۲</span>', '<span class="math">π</span>', '<span class="math">√۵</span>', '<span class="math">۰/۳۳۳...</span>'],
+      ans: 3 },
+    { ch: 'فصل ۲ — عددهای حقیقی',
+      q: 'کدام یک از اعداد زیر <b>گنگ</b> است؟',
+      opts: ['<span class="math">√۷</span>', '<span class="math">√۱۶</span>', '<span class="math">۰/۲۵</span>', '<span class="math">۲۲/۷</span>'],
+      ans: 0 },
+    { ch: 'فصل ۲ — عددهای حقیقی',
+      q: 'کدام کسر بین دو کسر <span class="math"><span class="frac"><span class="num">۱</span><span class="den">۳</span></span></span> و <span class="math"><span class="frac"><span class="num">۱</span><span class="den">۲</span></span></span> قرار دارد؟',
+      opts: [
+        '<span class="math"><span class="frac"><span class="num">۱</span><span class="den">۴</span></span></span>',
+        '<span class="math"><span class="frac"><span class="num">۳</span><span class="den">۵</span></span></span>',
+        '<span class="math"><span class="frac"><span class="num">۲</span><span class="den">۵</span></span></span>',
+        '<span class="math"><span class="frac"><span class="num">۲</span><span class="den">۳</span></span></span>'
+      ],
+      ans: 2 },
+    { ch: 'فصل ۲ — عددهای حقیقی',
+      q: 'کسر دقیقاً وسط دو کسر <span class="math"><span class="frac"><span class="num">۱</span><span class="den">۴</span></span></span> و <span class="math"><span class="frac"><span class="num">۱</span><span class="den">۲</span></span></span> کدام است؟',
+      opts: [
+        '<span class="math"><span class="frac"><span class="num">۱</span><span class="den">۳</span></span></span>',
+        '<span class="math"><span class="frac"><span class="num">۱</span><span class="den">۲</span></span></span>',
+        '<span class="math"><span class="frac"><span class="num">۲</span><span class="den">۳</span></span></span>',
+        '<span class="math"><span class="frac"><span class="num">۳</span><span class="den">۸</span></span></span>'
+      ],
+      ans: 3 },
+    { ch: 'فصل ۲ — عددهای حقیقی',
+      q: 'حاصل <span class="math">√((−۵)²)</span> کدام است؟',
+      opts: ['<span class="math">−۵</span>', '<span class="math">۲۵</span>', '<span class="math">−۲۵</span>', '<span class="math">۵</span>'],
+      ans: 3 },
+    { ch: 'فصل ۲ — عددهای حقیقی',
+      q: 'حاصل <span class="math">|√۵ − ۳|</span> کدام است؟',
+      opts: [
+        '<span class="math">√۵ − ۳</span>',
+        '<span class="math">√۵ + ۳</span>',
+        '<span class="math">۳ − √۵</span>',
+        '<span class="math">۵ − √۳</span>'
+      ],
+      ans: 2 },
+    { ch: 'فصل ۲ — عددهای حقیقی',
+      q: 'عدد <span class="math">√۳۰</span> بین کدام دو عدد صحیح قرار دارد؟',
+      opts: ['۴ و ۵', '۶ و ۷', '۷ و ۸', '۵ و ۶'],
+      ans: 3 },
+    { ch: 'فصل ۲ — عددهای حقیقی',
+      q: 'حاصل <span class="math">|−۲ + √۳|</span> کدام است؟',
+      opts: [
+        '<span class="math">√۳ − ۲</span>',
+        '<span class="math">۲ − √۳</span>',
+        '<span class="math">۲ + √۳</span>',
+        '<span class="math">−۲ − √۳</span>'
+      ],
+      ans: 1 },
+    { ch: 'فصل ۲ — عددهای حقیقی',
+      q: 'اگر <span class="math">|x|=۶</span> باشد، کدام گزینه درست است؟',
+      opts: [
+        '<span class="math">x=۶</span> فقط',
+        '<span class="math">x=۶</span> یا <span class="math">x=−۶</span>',
+        '<span class="math">x=−۶</span> فقط',
+        'x هر عددی می‌تواند باشد'
+      ],
+      ans: 1 },
+    { ch: 'فصل ۲ — عددهای حقیقی',
+      q: 'کدام کسر دارای نمایش اعشاری مختوم است؟',
+      opts: [
+        '<span class="math"><span class="frac"><span class="num">۱</span><span class="den">۳</span></span></span>',
+        '<span class="math"><span class="frac"><span class="num">۲</span><span class="den">۷</span></span></span>',
+        '<span class="math"><span class="frac"><span class="num">۳</span><span class="den">۴</span></span></span>',
+        '<span class="math"><span class="frac"><span class="num">۵</span><span class="den">۶</span></span></span>'
+      ],
+      ans: 2 },
+
+    // ===== فصل ۳ =====
+    { ch: 'فصل ۳ — استدلال و اثبات در هندسه',
+      q: 'حکم «هر عدد طبیعی که بر ۳ بخش‌پذیر است، فرد است» با کدام مثال نقض می‌شود؟',
+      opts: ['۳', '۵', '۶', '۷'],
+      ans: 2 },
+    { ch: 'فصل ۳ — استدلال و اثبات در هندسه',
+      q: 'در مسئله «در مثلث ABC اگر <span class="math">AB=AC</span> باشد، ثابت کنید زاویه B با زاویه C برابر است»، کدام مورد <b>فرض</b> مسئله است؟',
+      opts: [
+        '<span class="math">AB=AC</span>',
+        'برابری زاویه B و C',
+        'متساوی‌الاضلاع بودن مثلث',
+        'برابری مجموع زاویه‌ها با ۱۸۰ درجه'
+      ],
+      ans: 0 },
+    { ch: 'فصل ۳ — استدلال و اثبات در هندسه',
+      q: 'کدام استدلال برای اثبات «مجموع دو عدد زوج، زوج است» درست است؟',
+      opts: [
+        'چون ۲+۴=۶ و ۴+۶=۱۰، پس همیشه درست است.',
+        'هر عدد زوج را به شکل ۲m و دیگری را ۲n می‌نویسیم؛ مجموع برابر ۲(m+n) و زوج است.',
+        'چون در چند مثال دیدیم، پس همیشه درست است.',
+        'مجموع دو عدد زوج همیشه فرد است.'
+      ],
+      ans: 1 },
+    { ch: 'فصل ۳ — استدلال و اثبات در هندسه',
+      q: 'در مثلث ABC، <span class="math">AB=AC</span> و AD میانه است. برای اثبات <span class="math">AD⊥BC</span> کدام دو مثلث را همنهشت می‌کنیم؟',
+      opts: [
+        '<span class="math">ABD</span> و <span class="math">ACD</span>',
+        '<span class="math">ABC</span> و <span class="math">ABD</span>',
+        '<span class="math">ADC</span> و <span class="math">ABC</span>',
+        '<span class="math">ABD</span> و <span class="math">BCD</span>'
+      ],
+      ans: 0,
+      fig: `<svg viewBox="0 0 240 160" width="240" height="160">
+        <polygon points="120,20 30,140 210,140" fill="#eef5ff" stroke="#2b6cb0" stroke-width="2"/>
+        <line x1="120" y1="20" x2="120" y2="140" stroke="#b91c1c" stroke-width="2"/>
+        <text x="120" y="14" text-anchor="middle" font-size="14" fill="#111">A</text>
+        <text x="22" y="150" text-anchor="middle" font-size="14" fill="#111">B</text>
+        <text x="218" y="150" text-anchor="middle" font-size="14" fill="#111">C</text>
+        <text x="120" y="156" text-anchor="middle" font-size="14" fill="#111">D</text>
+      </svg>` },
+    { ch: 'فصل ۳ — استدلال و اثبات در هندسه',
+      q: 'در متوازی‌الاضلاع ABCD قطر AC رسم شده است. برای اثبات <span class="math">AB=CD</span> از همنهشتی کدام دو مثلث و کدام حالت استفاده می‌شود؟',
+      opts: [
+        '<span class="math">ABC</span> و <span class="math">CDA</span> با حالت ز ض ز',
+        '<span class="math">ABC</span> و <span class="math">CDA</span> با حالت ض ض ض',
+        '<span class="math">ABD</span> و <span class="math">CBD</span> با حالت ض ز ض',
+        '<span class="math">ABC</span> و <span class="math">ACD</span> با حالت ض وتر'
+      ],
+      ans: 0,
+      fig: `<svg viewBox="0 0 240 160" width="240" height="160">
+        <polygon points="45,35 205,35 175,125 15,125" fill="#eef5ff" stroke="#2b6cb0" stroke-width="2"/>
+        <line x1="45" y1="35" x2="175" y2="125" stroke="#b91c1c" stroke-width="2"/>
+        <text x="45" y="25" text-anchor="middle" font-size="14" fill="#111">A</text>
+        <text x="205" y="25" text-anchor="middle" font-size="14" fill="#111">B</text>
+        <text x="178" y="145" text-anchor="middle" font-size="14" fill="#111">C</text>
+        <text x="12" y="145" text-anchor="middle" font-size="14" fill="#111">D</text>
+      </svg>` },
+    { ch: 'فصل ۳ — استدلال و اثبات در هندسه',
+      q: 'در دو مثلث <span class="math">ABC</span> و <span class="math">ADE</span>، <span class="math">AB=AD</span>، <span class="math">AC=AE</span> و زاویه <span class="math">BAC</span> با زاویه <span class="math">DAE</span> برابر است. کدام نتیجه درست است؟',
+      opts: [
+        'با حالت ض ز ض همنهشت‌اند.',
+        'با حالت ض ض ض همنهشت‌اند.',
+        'با حالت ز ض ز همنهشت‌اند.',
+        'همنهشت <u>نیستند</u>.'
+      ],
+      ans: 0 },
+    { ch: 'فصل ۳ — استدلال و اثبات در هندسه',
+      q: 'در دو مثلث قائم‌الزاویه <span class="math">ABC</span> و <span class="math">DEF</span> (قائم در A و D)، وتر <span class="math">BC</span> با وتر <span class="math">EF</span> و زاویه تند <span class="math">B</span> با زاویه تند <span class="math">E</span> برابر است. کدام گزینه درست است؟',
+      opts: [
+        'دو مثلث با حالت «وتر و یک زاویه تند» همنهشت‌اند و <span class="math">AC=DF</span>.',
+        'دو مثلث همنهشت <u>نیستند</u>؛ زیرا فقط یک ضلع برابر است.',
+        'دو مثلث متشابه‌اند ولی همنهشت <u>نیستند</u>.',
+        'فقط زاویه‌های تند برابرند و ضلع‌ها برابر <u>نیستند</u>.'
+      ],
+      ans: 0,
+      fig: `<svg viewBox="0 0 420 150" width="420" height="150">
+        <polygon points="60,110 60,30 160,110" fill="#eef5ff" stroke="#2b6cb0" stroke-width="2"/>
+        <polygon points="260,110 260,30 360,110" fill="#eef5ff" stroke="#2b6cb0" stroke-width="2"/>
+        <text x="55" y="125" text-anchor="middle" font-size="14" fill="#111">A</text>
+        <text x="55" y="25" text-anchor="middle" font-size="14" fill="#111">B</text>
+        <text x="168" y="125" text-anchor="middle" font-size="14" fill="#111">C</text>
+        <text x="255" y="125" text-anchor="middle" font-size="14" fill="#111">D</text>
+        <text x="255" y="25" text-anchor="middle" font-size="14" fill="#111">E</text>
+        <text x="368" y="125" text-anchor="middle" font-size="14" fill="#111">F</text>
+      </svg>` },
+    { ch: 'فصل ۳ — استدلال و اثبات در هندسه',
+      q: 'دو مثلث متشابه با نسبت ضلع‌های متناظر ۲ به ۳ هستند. اگر ضلع متناظر مثلث کوچک‌تر ۸ باشد، ضلع متناظر مثلث بزرگ‌تر چند است؟',
+      opts: ['۱۰', '۱۲', '۱۴', '۱۶'],
+      ans: 1 },
+    { ch: 'فصل ۳ — استدلال و اثبات در هندسه',
+      q: 'نسبت ضلع‌های متناظر دو مثلث متشابه ۳ به ۵ است. نسبت مساحت‌های آن‌ها کدام است؟',
+      opts: ['۹ به ۲۵', '۳ به ۵', '۵ به ۳', '۶ به ۱۰'],
+      ans: 0 },
+    { ch: 'فصل ۳ — استدلال و اثبات در هندسه',
+      q: 'نسبت ضلع‌های متناظر مثلث کوچک‌تر به مثلث بزرگ‌تر ۳ به ۴ است و محیط مثلث کوچک‌تر ۱۸ است. محیط مثلث بزرگ‌تر چند است؟',
+      opts: ['۲۰', '۲۲', '۲۴', '۲۶'],
+      ans: 2 },
+    { ch: 'فصل ۳ — استدلال و اثبات در هندسه',
+      q: 'دانش‌آموزی می‌گوید: «چون ABCD متوازی‌الاضلاع است، پس <span class="math">AB=CD</span>؛ بنابراین مثلث‌های <span class="math">ABC</span> و <span class="math">CDA</span> همنهشت‌اند.» اشکال اصلی این استدلال چیست؟',
+      opts: [
+        'از حکم مسئله به‌عنوان فرض استفاده شده است؛ یعنی استدلال دوری است.',
+        'حالت همنهشتی نادرست است.',
+        'قطر AC <u>نباید</u> رسم می‌شد.',
+        'زاویه‌های دو مثلث متناظر <u>نیستند</u>.'
+      ],
+      ans: 0,
+      fig: `<svg viewBox="0 0 240 160" width="240" height="160">
+        <polygon points="45,35 205,35 175,125 15,125" fill="#eef5ff" stroke="#2b6cb0" stroke-width="2"/>
+        <line x1="45" y1="35" x2="175" y2="125" stroke="#b91c1c" stroke-width="2"/>
+        <text x="45" y="25" text-anchor="middle" font-size="14" fill="#111">A</text>
+        <text x="205" y="25" text-anchor="middle" font-size="14" fill="#111">B</text>
+        <text x="178" y="145" text-anchor="middle" font-size="14" fill="#111">C</text>
+        <text x="12" y="145" text-anchor="middle" font-size="14" fill="#111">D</text>
+      </svg>` },
+    { ch: 'فصل ۳ — استدلال و اثبات در هندسه',
+      q: 'در مثلث <span class="math">ABC</span>، نقطه <span class="math">D</span> وسط ضلع <span class="math">BC</span> است و <span class="math">AD⊥BC</span>. اگر <span class="math">AB=۷</span> باشد، طول <span class="math">AC</span> چند است؟',
+      opts: ['۷', '۱۴', '۳/۵', '۱۰'],
+      ans: 0,
+      fig: `<svg viewBox="0 0 240 160" width="240" height="160">
+        <polygon points="120,20 30,140 210,140" fill="#eef5ff" stroke="#2b6cb0" stroke-width="2"/>
+        <line x1="120" y1="20" x2="120" y2="140" stroke="#b91c1c" stroke-width="2"/>
+        <polyline points="120,130 130,130 130,140" fill="none" stroke="#b91c1c" stroke-width="2"/>
+        <text x="120" y="14" text-anchor="middle" font-size="14" fill="#111">A</text>
+        <text x="22" y="150" text-anchor="middle" font-size="14" fill="#111">B</text>
+        <text x="218" y="150" text-anchor="middle" font-size="14" fill="#111">C</text>
+        <text x="120" y="156" text-anchor="middle" font-size="14" fill="#111">D</text>
+      </svg>` },
+
+    // ===== فصل ۴ =====
+    { ch: 'فصل ۴ — توان صحیح و نماد علمی',
+      q: 'حاصل <span class="math">۲<sup>۷</sup>÷۲<sup>۴</sup></span> کدام است؟',
+      opts: ['۴', '۸', '۱۶', '۳۲'],
+      ans: 1 },
+    { ch: 'فصل ۴ — توان صحیح و نماد علمی',
+      q: 'حاصل <span class="math">(<span class="frac"><span class="num">۱</span><span class="den">۳</span></span>)<sup>−۲</sup></span> کدام است؟',
+      opts: [
+        '<span class="math"><span class="frac"><span class="num">۱</span><span class="den">۹</span></span></span>',
+        '<span class="math">−۹</span>',
+        '<span class="math">۹</span>',
+        '<span class="math"><span class="frac"><span class="num">−۱</span><span class="den">۹</span></span></span>'
+      ],
+      ans: 2 },
+    { ch: 'فصل ۴ — توان صحیح و نماد علمی',
+      q: 'حاصل <span class="math">۵<sup>۰</sup>+۲<sup>۳</sup></span> کدام است؟',
+      opts: ['۶', '۸', '۹', '۱۰'],
+      ans: 2 },
+    { ch: 'فصل ۴ — توان صحیح و نماد علمی',
+      q: 'عدد <span class="math">۰/۰۰۰۷۲</span> به صورت نماد علمی کدام است؟',
+      opts: [
+        '<span class="math">۷/۲×۱۰<sup>−۴</sup></span>',
+        '<span class="math">۷/۲×۱۰<sup>−۵</sup></span>',
+        '<span class="math">۷۲×۱۰<sup>−۶</sup></span>',
+        '<span class="math">۷/۲×۱۰<sup>۴</sup></span>'
+      ],
+      ans: 0 },
+    { ch: 'فصل ۴ — توان صحیح و نماد علمی',
+      q: 'عدد <span class="math">۳/۴×۱۰<sup>۵</sup></span> برابر کدام عدد است؟',
+      opts: ['۳۴۰۰', '۳۴۰۰۰', '۳۴۰۰۰۰', '۳۴۰۰۰۰۰'],
+      ans: 2 },
+    { ch: 'فصل ۴ — توان صحیح و نماد علمی',
+      q: 'حاصل <span class="math">(۲×۱۰<sup>۳</sup>)×(۳×۱۰<sup>−۱</sup>)</span> کدام است؟',
+      opts: [
+        '<span class="math">۶×۱۰<sup>۱</sup></span>',
+        '<span class="math">۶×۱۰<sup>۲</sup></span>',
+        '<span class="math">۶×۱۰<sup>۳</sup></span>',
+        '<span class="math">۶×۱۰<sup>۴</sup></span>'
+      ],
+      ans: 1 }
+  ];
+
+  const memStore = {};
+  const storage = {
+    get: function(key){
+      try { return localStorage.getItem(key); }
+      catch(e){ return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null; }
+    },
+    set: function(key, val){
+      try { localStorage.setItem(key, val); }
+      catch(e){ memStore[key] = val; }
+    },
+    remove: function(key){
+      try { localStorage.removeItem(key); }
+      catch(e){ delete memStore[key]; }
+    }
+  };
+
+  const STORAGE_CURRENT = 'math9_exam_v9_current';
+  const STORAGE_DONE = 'math9_exam_v9_done_';
+  const EXAM_SECONDS = 40 * 60;
+
+  let state = null;
+  let lastResult = null;
+  let timerInterval = null;
+
+  function $(id){ return document.getElementById(id); }
+  function doneKey(s){
+    return STORAGE_DONE + encodeURIComponent(s.name + '|' + s.father + '|' + s.cls);
+  }
+  function save(){
+    if(state) storage.set(STORAGE_CURRENT, JSON.stringify(state));
+  }
+  function show(id){
+    ['start','resume','quiz','result'].forEach(function(x){
+      $(x).classList.toggle('hidden', x !== id);
+    });
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function startTimer(){
+    if(timerInterval) clearInterval(timerInterval);
+    updateTimer();
+    timerInterval = setInterval(updateTimer, 1000);
+  }
+
+  function updateTimer(){
+    if(!state || !state.endTime) return;
+    const remain = Math.max(0, Math.floor((state.endTime - Date.now()) / 1000));
+    const m = Math.floor(remain / 60);
+    const s = remain % 60;
+    const el = $('timer');
+    if(el){
+      el.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+      el.classList.toggle('warn', remain <= 300);
+    }
+    if(remain <= 0 && !state.finished){
+      finishExam(true);
+    }
+  }
+
+  function startExam(){
+    try {
+      const name = ($('name').value || '').trim();
+      const father = ($('father').value || '').trim();
+      const cls = ($('cls').value || '').trim();
+      if(!name || !father || !cls){
+        alert('لطفاً نام و نام خانوادگی، نام پدر و کلاس را کامل وارد کنید.');
+        return;
+      }
+      const s = { name: name, father: father, cls: cls };
+      if(storage.get(doneKey(s))){
+        alert('این دانش‌آموز قبلاً در آزمون شرکت کرده است. امکان شرکت مجدد وجود ندارد.');
+        return;
+      }
+      state = {
+        student: s,
+        idx: 0,
+        answers: new Array(questions.length).fill(null),
+        finished: false,
+        endTime: Date.now() + EXAM_SECONDS * 1000
+      };
+      save();
+      renderQuestion();
+      show('quiz');
+      startTimer();
+      window.scrollTo(0, 0);
+    } catch(err){
+      console.error(err);
+      alert('خطایی رخ داد: ' + (err && err.message ? err.message : 'نامشخص'));
+    }
+  }
+
+  function resumeExam(){
+    if(!state || !state.student){ show('start'); return; }
+    if(!Array.isArray(state.answers) || state.answers.length !== questions.length){
+      state.answers = new Array(questions.length).fill(null);
+    }
+    if(typeof state.idx !== 'number' || state.idx < 0 || state.idx >= questions.length){
+      state.idx = 0;
+    }
+    if(!state.endTime){
+      state.endTime = Date.now() + EXAM_SECONDS * 1000;
+    }
+    renderQuestion();
+    show('quiz');
+    startTimer();
+  }
+
+  function resetAndRestart(){
+    if(!confirm('آیا مطمئنید؟ تمام پاسخ‌های ناتمام حذف می‌شود.')) return;
+    if(timerInterval) clearInterval(timerInterval);
+    state = null;
+    storage.remove(STORAGE_CURRENT);
+    ['name','father','cls'].forEach(function(id){ $(id).value = ''; });
+    show('start');
+  }
+
+  function renderQuestion(){
+    const i = state.idx;
+    const q = questions[i];
+    $('progress').textContent = 'پیشرفت: ' + (i + 1) + ' از ' + questions.length;
+    $('progressFill').style.width = ((i + 1) / questions.length * 100) + '%';
+    $('chapter').textContent = q.ch;
+    $('qNo').textContent = 'سوال ' + (i + 1);
+    $('qText').innerHTML = q.q;
+    $('qFig').innerHTML = q.fig || '';
+    const box = $('options');
+    box.innerHTML = '';
+    q.opts.forEach(function(op, j){
+      const lab = document.createElement('label');
+      lab.className = 'option' + (state.answers[i] === j ? ' selected' : '');
+      const r = document.createElement('input');
+      r.type = 'radio';
+      r.name = 'opt';
+      r.value = j;
+      r.checked = state.answers[i] === j;
+      r.addEventListener('change', function(){
+        state.answers[i] = j;
+        save();
+        box.querySelectorAll('.option').forEach(function(o){ o.classList.remove('selected'); });
+        lab.classList.add('selected');
+        $('nextBtn').disabled = false;
+      });
+      lab.appendChild(r);
+      const sp = document.createElement('span');
+      sp.innerHTML = op;
+      lab.appendChild(sp);
+      box.appendChild(lab);
+    });
+    $('nextBtn').textContent = (i === questions.length - 1)
+      ? 'پایان آزمون و مشاهده نتیجه'
+      : 'ثبت پاسخ و سوال بعدی';
+    $('nextBtn').disabled = state.answers[i] === null;
+  }
+
+  function nextQuestion(){
+    if(!state || state.finished) return;
+    const i = state.idx;
+    if(state.answers[i] === null){
+      alert('لطفاً یک گزینه را انتخاب کنید.');
+      return;
+    }
+    if(i < questions.length - 1){
+      state.idx = i + 1;
+      save();
+      renderQuestion();
+      window.scrollTo(0, 0);
+    } else {
+      finishExam(false);
+    }
+  }
+
+  function finishExam(auto){
+    if(!state || state.finished) return;
+    state.finished = true;
+    if(timerInterval) clearInterval(timerInterval);
+
+    let score = 0;
+    const rows = [];
+    questions.forEach(function(q, i){
+      const a = state.answers[i];
+      const ok = a === q.ans;
+      if(ok) score++;
+      rows.push({ i: i, a: a, ok: ok });
+    });
+    const s = state.student;
+    storage.set(doneKey(s), JSON.stringify({
+      student: s,
+      score: score,
+      total: questions.length,
+      date: new Date().toISOString(),
+      answers: state.answers
+    }));
+    storage.remove(STORAGE_CURRENT);
+    lastResult = { student: s, score: score, total: questions.length, rows: rows };
+
+    $('resultInfo').innerHTML =
+      'نام و نام خانوادگی: <b>' + escapeHtml(s.name) + '</b><br>' +
+      'نام پدر: <b>' + escapeHtml(s.father) + '</b><br>' +
+      'کلاس: <b>' + escapeHtml(s.cls) + '</b>';
+    const scoreEl = $('score');
+    scoreEl.textContent = 'نمره شما: ' + score + ' از ' + questions.length;
+    scoreEl.className = 'score' + (score < questions.length * 0.5 ? ' low' : '');
+
+    const tbody = $('detail');
+    tbody.innerHTML = '';
+    rows.forEach(function(r){
+      const tr = document.createElement('tr');
+      const studentAns = r.a === null ? '—' : String.fromCharCode(65 + r.a);
+      const correctAns = String.fromCharCode(65 + questions[r.i].ans);
+      tr.innerHTML =
+        '<td>' + (r.i + 1) + '</td>' +
+        '<td>' + questions[r.i].ch + '</td>' +
+        '<td class="' + (r.ok ? 'ok' : 'bad') + '">' + (r.ok ? '✓ درست' : '✗ نادرست') + '</td>' +
+        '<td>' + studentAns + '</td>' +
+        '<td>' + correctAns + '</td>';
+      tbody.appendChild(tr);
+    });
+    show('result');
+    window.scrollTo(0, 0);
+    if(auto){
+      setTimeout(function(){
+        alert('زمان آزمون به پایان رسید. پاسخ‌های شما به‌طور خودکار ثبت شد.');
+      }, 300);
+    }
+  }
+
+  // ==================== ساخت گزارش HTML ====================
+  function buildReportHTML(){
+    const r = lastResult;
+    const now = new Date();
+    let date = '';
+    try { date = now.toLocaleDateString('fa-IR'); } catch(e){ date = now.toLocaleDateString(); }
+    let time = '';
+    try { time = now.toLocaleTimeString('fa-IR'); } catch(e){ time = now.toLocaleTimeString(); }
+
+    let rows = '';
+    r.rows.forEach(function(row){
+      const studentAns = row.a === null ? '—' : String.fromCharCode(65 + row.a);
+      const correctAns = String.fromCharCode(65 + questions[row.i].ans);
+      const status = row.ok ? '✓ درست' : '✗ نادرست';
+      const color = row.ok ? '#1a7f37' : '#b91c1c';
+      rows +=
+        '<tr>' +
+          '<td style="border:1px solid #cbd5e0;padding:8px;text-align:center">' + (row.i + 1) + '</td>' +
+          '<td style="border:1px solid #cbd5e0;padding:8px;text-align:center;font-size:12px">' + questions[row.i].ch + '</td>' +
+          '<td style="border:1px solid #cbd5e0;padding:8px;text-align:center;color:' + color + ';font-weight:bold">' + status + '</td>' +
+          '<td style="border:1px solid #cbd5e0;padding:8px;text-align:center">' + studentAns + '</td>' +
+          '<td style="border:1px solid #cbd5e0;padding:8px;text-align:center">' + correctAns + '</td>' +
+        '</tr>';
+    });
+
+    return '<!doctype html>\n' +
+'<html lang="fa" dir="rtl">\n' +
+'<head>\n' +
+'<meta charset="utf-8">\n' +
+'<title>نتیجه آزمون ریاضی پایه نهم</title>\n' +
+'<style>\n' +
+'  body{font-family:Tahoma,"Segoe UI",sans-serif;background:#f2f6fb;margin:0;padding:24px;line-height:1.9;color:#111}\n' +
+'  .box{max-width:900px;margin:0 auto;background:#fff;padding:24px;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.08)}\n' +
+'  h1{text-align:center;color:#2b6cb0;font-size:20px;margin:0 0 10px}\n' +
+'  .sub{text-align:center;font-size:14px;color:#2d3748;margin:6px 0}\n' +
+'  .info{text-align:center;font-size:15px;margin:10px 0}\n' +
+'  .score{text-align:center;font-size:24px;font-weight:bold;color:#1a7f37;padding:14px;background:#f0fff4;border:2px solid #9ae6b4;border-radius:12px;margin:14px 0}\n' +
+'  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}\n' +
+'  th{background:#edf2f7;border:1px solid #cbd5e0;padding:8px;font-weight:bold}\n' +
+'  tr:nth-child(even) td{background:#f9fbfd}\n' +
+'</style>\n' +
+'</head>\n' +
+'<body>\n' +
+'<div class="box">\n' +
+'  <h1>نتیجه آزمون ریاضی پایه نهم</h1>\n' +
+'  <div class="sub">اداره آموزش و پرورش شهرستان کارون</div>\n' +
+'  <div class="sub">دبیرستان شهید محمود آلبوشوکه — دبیر: الهام فیضی</div>\n' +
+'  <div class="info">\n' +
+'    نام و نام خانوادگی: <b>' + escapeHtml(r.student.name) + '</b> &nbsp;|&nbsp;\n' +
+'    نام پدر: <b>' + escapeHtml(r.student.father) + '</b> &nbsp;|&nbsp;\n' +
+'    کلاس: <b>' + escapeHtml(r.student.cls) + '</b>\n' +
+'  </div>\n' +
+'  <div class="info">تاریخ: ' + date + ' — ساعت: ' + time + '</div>\n' +
+'  <div class="score">نمره شما: ' + r.score + ' از ' + r.total + '</div>\n' +
+'  <table>\n' +
+'    <thead>\n' +
+'      <tr>\n' +
+'        <th>سوال</th>\n' +
+'        <th>فصل</th>\n' +
+'        <th>وضعیت</th>\n' +
+'        <th>پاسخ دانش‌آموز</th>\n' +
+'        <th>پاسخ صحیح</th>\n' +
+'      </tr>\n' +
+'    </thead>\n' +
+'    <tbody>\n' +
+rows +
+'    </tbody>\n' +
+'  </table>\n' +
+'</div>\n' +
+'</body>\n' +
+'</html>';
+  }
+
+  function buildReportText(){
+    const r = lastResult;
+    let txt = '';
+    txt += 'آزمون ریاضی پایه نهم - ۴۰ سوالی\r\n';
+    txt += 'دبیرستان شهید محمود آلبوشوکه - دبیر: الهام فیضی\r\n';
+    txt += '========================================\r\n';
+    txt += 'نام و نام خانوادگی: ' + r.student.name + '\r\n';
+    txt += 'نام پدر: ' + r.student.father + '\r\n';
+    txt += 'کلاس: ' + r.student.cls + '\r\n';
+    txt += 'نمره: ' + r.score + ' از ' + r.total + '\r\n\r\n';
+    txt += 'نتیجه به تفکیک سوال:\r\n';
+    r.rows.forEach(function(row){
+      const studentAns = row.a === null ? '—' : String.fromCharCode(65 + row.a);
+      const correctAns = String.fromCharCode(65 + questions[row.i].ans);
+      txt += 'سوال ' + (row.i + 1) + ' (' + questions[row.i].ch + '): ' +
+             (row.ok ? 'درست' : 'نادرست') +
+             ' | پاسخ دانش‌آموز: ' + studentAns +
+             ' | پاسخ صحیح: ' + correctAns + '\r\n';
+    });
+    return txt;
+  }
+
+  function getReportBody(html){
+    const m = html.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+    return m ? m[1] : html;
+  }
+
+  // ==================== ذخیره فایل: پنجره انتخاب روش ====================
+  function downloadResult(){
+    if(!lastResult){
+      alert('نتیجه‌ای برای ذخیره وجود ندارد.');
+      return;
+    }
+    showDownloadModal();
+  }
+
+  function showDownloadModal(){
+    const old = document.getElementById('dlModal');
+    if(old) old.remove();
+
+    const html = buildReportHTML();
+    const txt = buildReportText();
+
+    const modal = document.createElement('div');
+    modal.id = 'dlModal';
+    modal.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.75);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto';
+
+    const box = document.createElement('div');
+    box.style.cssText = 'background:#fff;border-radius:16px;padding:22px;max-width:920px;width:100%;max-height:92vh;overflow:auto;direction:rtl;font-family:Tahoma,sans-serif';
+
+    box.innerHTML =
+      '<h3 style="text-align:center;color:#2b6cb0;margin:0 0 8px">ذخیره فایل نتیجه آزمون</h3>' +
+      '<p style="text-align:center;color:#555;font-size:14px;margin:0 0 14px">در بعضی مرورگرها دانلود مستقیم مسدود است. یکی از روش‌های زیر را امتحان کنید:</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px">' +
+        '<button id="dlHTMLBtn" style="background:linear-gradient(135deg,#38a169,#2f855a);color:#fff;border:0;border-radius:10px;padding:12px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:bold">دانلود فایل HTML</button>' +
+        '<button id="dlTXTBtn" style="background:linear-gradient(135deg,#2b6cb0,#1a4e8a);color:#fff;border:0;border-radius:10px;padding:12px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:bold">دانلود فایل متنی</button>' +
+        '<button id="copyTXTBtn" style="background:linear-gradient(135deg,#d69e2e,#b7791f);color:#fff;border:0;border-radius:10px;padding:12px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:bold">کپی متن نتیجه</button>' +
+        '<button id="openWinBtn" style="background:linear-gradient(135deg,#805ad5,#6b46c1);color:#fff;border:0;border-radius:10px;padding:12px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:bold">نمایش در پنجره جدید</button>' +
+        '<button id="printBtn" style="background:linear-gradient(135deg,#dd6b20,#c05621);color:#fff;border:0;border-radius:10px;padding:12px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:bold">چاپ / ذخیره PDF</button>' +
+        '<button id="closeBtn" style="background:#a0aec0;color:#fff;border:0;border-radius:10px;padding:12px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:bold">بستن</button>' +
+      '</div>' +
+      '<div style="border:1px solid #cbd5e0;border-radius:10px;padding:16px;background:#fafcff;max-height:420px;overflow:auto">' +
+        getReportBody(html) +
+      '</div>' +
+      '<p style="color:#4a5568;font-size:13px;margin-top:12px">راهنما: اگر دانلود مستقیم کار نکرد، «نمایش در پنجره جدید» را بزنید و سپس با Ctrl+S فایل را ذخیره کنید. یا از «کپی متن» استفاده کنید و در Word/Notepad بچسبانید.</p>';
+
+    modal.appendChild(box);
+    document.body.appendChild(modal);
+
+    box.querySelector('#dlHTMLBtn').addEventListener('click', function(){
+      triggerDownload(html, 'نتیجه-آزمون-ریاضی-نهم.html', 'text/html');
+    });
+    box.querySelector('#dlTXTBtn').addEventListener('click', function(){
+      triggerDownload(txt, 'نتیجه-آزمون-ریاضی-نهم.txt', 'text/plain');
+    });
+    box.querySelector('#copyTXTBtn').addEventListener('click', function(){
+      copyText(txt);
+    });
+    box.querySelector('#openWinBtn').addEventListener('click', function(){
+      openInWindow(html);
+    });
+    box.querySelector('#printBtn').addEventListener('click', function(){
+      printHTML(html);
+    });
+    box.querySelector('#closeBtn').addEventListener('click', function(){
+      modal.remove();
+    });
+  }
+
+  function triggerDownload(content, filename, mime){
+    let success = false;
+    try {
+      const blob = new Blob([content], {type: mime + ';charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.position = 'fixed';
+      a.style.top = '-1000px';
+      a.style.left = '-1000px';
+      a.style.opacity = '0';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){
+        if(a.parentNode) a.parentNode.removeChild(a);
+        try { URL.revokeObjectURL(url); } catch(e){}
+      }, 1500);
+      success = true;
+    } catch(e){
+      console.error('Blob download failed:', e);
+    }
+
+    if(!success){
+      try {
+        const dataUri = 'data:' + mime + ';charset=utf-8,' + encodeURIComponent(content);
+        const a = document.createElement('a');
+        a.href = dataUri;
+        a.download = filename;
+        a.style.position = 'fixed';
+        a.style.top = '-1000px';
+        a.style.left = '-1000px';
+        a.style.opacity = '0';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function(){
+          if(a.parentNode) a.parentNode.removeChild(a);
+        }, 1500);
+      } catch(e2){
+        console.error('DataURI download failed:', e2);
+      }
+    }
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        alert('متن نتیجه در کلیپ‌بورد کپی شد. می‌توانید آن را در یک فایل Word یا Notepad بچسبانید و ذخیره کنید.');
+      }).catch(function(){
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    setTimeout(function(){ if(ta.parentNode) ta.parentNode.removeChild(ta); }, 500);
+    if(ok){
+      alert('متن نتیجه کپی شد.');
+    } else {
+      alert('کپی خودکار ممکن نشد. لطفاً متن را از کادر پیش‌نمایش در پنجره انتخاب روش، دستی انتخاب و کپی کنید.');
+    }
+  }
+
+  function openInWindow(html){
+    try {
+      const w = window.open('', '_blank');
+      if(w && w.document){
+        w.document.open();
+        w.document.write(html);
+        w.document.close();
+        return;
+      }
+    } catch(e){ console.error('open window failed:', e); }
+    alert('بازکردن پنجره جدید مسدود شد. لطفاً از گزینه «کپی متن نتیجه» استفاده کنید و متن را در یک فایل Word یا Notepad بچسبانید.');
+  }
+
+  function printHTML(html){
+    try {
+      const w = window.open('', '_blank');
+      if(w && w.document){
+        w.document.open();
+        w.document.write(html);
+        w.document.close();
+        setTimeout(function(){
+          try { w.focus(); w.print(); } catch(e){}
+        }, 350);
+        return;
+      }
+    } catch(e){ console.error('print window failed:', e); }
+    alert('بازکردن پنجره چاپ مسدود شد. لطفاً از گزینه «کپی متن نتیجه» استفاده کنید.');
+  }
+
+  function init(){
+    $('startBtn').addEventListener('click', startExam);
+    $('resumeBtn').addEventListener('click', resumeExam);
+    $('resetBtn').addEventListener('click', resetAndRestart);
+    $('nextBtn').addEventListener('click', nextQuestion);
+    $('downloadBtn').addEventListener('click', downloadResult);
+
+    const raw = storage.get(STORAGE_CURRENT);
+    if(raw){
+      try {
+        const st = JSON.parse(raw);
+        if(st && !st.finished && st.student && typeof st.idx === 'number'){
+          if(!Array.isArray(st.answers) || st.answers.length !== questions.length){
+            st.answers = new Array(questions.length).fill(null);
+          }
+          state = st;
+          $('resumeName').textContent = st.student.name + ' — کلاس ' + st.student.cls;
+          show('resume');
+          return;
+        }
+      } catch(e){ console.error('خطا در خواندن وضعیت ذخیره‌شده:', e); }
+    }
+    show('start');
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
